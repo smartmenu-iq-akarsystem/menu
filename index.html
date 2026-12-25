@@ -6,50 +6,146 @@
   <title>مینیۆی دیجیتاڵی</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
   <style>
-    :root {
+    /* ================ 5 پڕۆفیشناڵ تێم (Themes) ================ */
+    :root, body[data-theme="bistro"] {
+      --hero-bg: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      --hero-text: #ffffff;
       --primary: #d97706;
       --primary-dark: #b45309;
+      --on-primary: #ffffff;
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
+      --price-bg: #fef3c7;
+      --price-text: #b45309;
+      --radius: 16px;
       --danger: #dc2626;
       --success: #16a34a;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
 
-    /* Header */
+    body[data-theme="cafe"] {
+      --hero-bg: linear-gradient(135deg, #432818 0%, #22120a 100%);
+      --hero-text: #fefae0;
+      --primary: #99582a;
+      --primary-dark: #6f1d1b;
+      --on-primary: #ffffff;
+      --bg: #faf5ef;
+      --card: #ffffff;
+      --text: #2b1810;
+      --muted: #7f675b;
+      --border: #eadccf;
+      --price-bg: #f3e5d8;
+      --price-text: #6f3b17;
+      --radius: 18px;
+    }
+
+    body[data-theme="gelato"] {
+      --hero-bg: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+      --hero-text: #ffffff;
+      --primary: #db2777;
+      --primary-dark: #be185d;
+      --on-primary: #ffffff;
+      --bg: #fff5f8;
+      --card: #ffffff;
+      --text: #3b0a22;
+      --muted: #88546d;
+      --border: #fbcfe8;
+      --price-bg: #fce7f3;
+      --price-text: #be185d;
+      --radius: 22px;
+    }
+
+    body[data-theme="luxury"] {
+      --hero-bg: linear-gradient(135deg, #172033 0%, #070a12 100%);
+      --hero-text: #fde68a;
+      --primary: #eab308;
+      --primary-dark: #ca8a04;
+      --on-primary: #0f172a;
+      --bg: #0b0f19;
+      --card: #151c2c;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #263147;
+      --price-bg: rgba(234, 179, 8, 0.16);
+      --price-text: #fde047;
+      --radius: 16px;
+    }
+
+    body[data-theme="emerald"] {
+      --hero-bg: linear-gradient(135deg, #065f46 0%, #022c22 100%);
+      --hero-text: #ffffff;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --on-primary: #ffffff;
+      --bg: #f2fbf7;
+      --card: #ffffff;
+      --text: #06281e;
+      --muted: #52796f;
+      --border: #c6f1e0;
+      --price-bg: #d1fae5;
+      --price-text: #065f46;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 90px; transition: background 0.25s, color 0.25s; }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 0 14px; }
+
+    /* Hero & Language Switcher */
     .hero {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      color: #fff;
-      padding: 28px 18px 22px;
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      padding: 18px 16px 24px;
       text-align: center;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
     }
-    .hero h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 10px; }
-    .search-box {
-      max-width: 480px;
-      margin: 10px auto 0;
+    .lang-bar {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(6px);
     }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0.82;
+      transition: 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      opacity: 1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .hero h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 12px; }
+    .search-box { max-width: 480px; margin: 0 auto; }
     .search-box input {
       width: 100%;
       padding: 11px 16px;
-      border-radius: 12px;
-      border: none;
-      font-size: 0.95rem;
+      border-radius: 13px;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.94rem;
       outline: none;
       background: rgba(255,255,255,0.95);
-      color: var(--text);
+      color: #0f172a;
     }
-
-    .container { max-width: 820px; margin: 0 auto; padding: 0 14px; }
 
     /* Category Bar */
     .cat-bar {
@@ -72,79 +168,253 @@
       padding: 8px 16px;
       border-radius: 999px;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
     }
     .cat-btn.active {
       background: var(--primary);
-      color: #fff;
+      color: var(--on-primary);
       border-color: var(--primary);
-      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.3);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
     }
 
-    /* Menu Items */
     .section-title {
       font-size: 1.15rem;
       font-weight: 800;
-      margin: 18px 0 10px;
-      padding-right: 10px;
-      border-right: 4px solid var(--primary);
+      margin: 18px 0 11px;
+      padding-inline-start: 10px;
+      border-inline-start: 4px solid var(--primary);
     }
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 12px;
-    }
-    .item-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-    .item-card.sold-out { opacity: 0.6; }
-    .item-img {
-      width: 88px;
-      height: 88px;
-      border-radius: 12px;
-      object-fit: cover;
-      background: #f1f5f9;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      color: #94a3b8;
-    }
-    .item-info { flex: 1; min-width: 0; }
-    .item-name { font-weight: 700; font-size: 1.02rem; margin-bottom: 4px; }
-    .item-desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; line-height: 1.45; }
-    .item-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    /* ================ 4 شێوازی پیشاندانی کاڵاکان (Layouts) ================ */
     .price-tag {
       font-weight: 800;
-      color: var(--primary-dark);
-      background: #fef3c7;
+      color: var(--price-text);
+      background: var(--price-bg);
       padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.92rem;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      display: inline-block;
     }
     .badge-soldout {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       background: #fee2e2;
-      color: var(--danger);
+      color: #dc2626;
       padding: 3px 8px;
       border-radius: 6px;
       font-weight: 700;
     }
+    .sold-out { opacity: 0.58; }
 
-    /* Status & Center Cards */
+    /* 1. Horizontal Cards (ستاندارد) */
+    .menu-grid.layout-horizontal {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+    }
+    .layout-horizontal .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .layout-horizontal .item-img {
+      width: 90px; height: 90px;
+      border-radius: calc(var(--radius) - 4px);
+      object-fit: cover;
+      background: rgba(148,163,184,0.15);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+    }
+
+    /* 2. Large Photo Cards (کارتی وێنە گەورە) */
+    .menu-grid.layout-large {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .layout-large .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+    .layout-large .item-img {
+      width: 100%; height: 195px;
+      object-fit: cover;
+      background: rgba(148,163,184,0.15);
+      display: flex; align-items: center; justify-content: center; font-size: 2.6rem;
+    }
+    .layout-large .item-info { padding: 14px; }
+
+    /* 3. Two-Column Mobile Grid (تۆڕی دوو ستوونی مۆدێرن) */
+    .menu-grid.layout-twocol {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 680px) {
+      .menu-grid.layout-twocol { grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 14px; }
+    }
+    .layout-twocol .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .layout-twocol .item-img {
+      width: 100%; height: 132px;
+      object-fit: cover;
+      background: rgba(148,163,184,0.15);
+      display: flex; align-items: center; justify-content: center; font-size: 2rem;
+    }
+    .layout-twocol .item-info { padding: 10px; display: flex; flex-direction: column; flex: 1; }
+    .layout-twocol .item-name { font-size: 0.94rem; }
+    .layout-twocol .item-desc {
+      font-size: 0.78rem;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .layout-twocol .item-bottom { margin-top: auto; padding-top: 6px; flex-wrap: wrap; }
+
+    /* 4. Minimal Classic List (لیستی کلاسیکی سادە) */
+    .menu-grid.layout-minimal {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px 14px;
+    }
+    .layout-minimal .item-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .layout-minimal .item-card:last-child { border-bottom: none; }
+    .layout-minimal .item-img {
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: rgba(148,163,184,0.15);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    }
+    .layout-minimal .item-img.no-photo { display: none; }
+
+    .item-info { flex: 1; min-width: 0; }
+    .item-name { font-weight: 700; font-size: 1.02rem; margin-bottom: 4px; }
+    .item-desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; line-height: 1.45; }
+    .item-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    /* ================ چاتی ڕەخنە و پێشنیاری موشتەری ================ */
+    .fab-feedback {
+      position: fixed;
+      bottom: 18px;
+      inset-inline-end: 18px;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 40;
+      transition: transform 0.15s;
+    }
+    .fab-feedback:hover { transform: translateY(-2px); }
+
+    .chat-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 12px;
+    }
+    @media (min-width: 540px) { .chat-modal { align-items: center; } }
+    .chat-modal.open { display: flex; }
+    .chat-window {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 430px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.28);
+      display: flex;
+      flex-direction: column;
+      max-height: 88vh;
+    }
+    .chat-header {
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chat-bubble-bot {
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      align-self: flex-start;
+      max-width: 92%;
+    }
+    .chat-bubble-user {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      align-self: flex-end;
+      max-width: 90%;
+    }
+    .star-picker {
+      display: flex;
+      gap: 6px;
+      font-size: 1.6rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .star-picker span { color: #cbd5e1; transition: 0.15s; }
+    .star-picker span.on { color: #f59e0b; }
+
+    /* ================ ستانداردی فۆرم و داشبۆرد ================ */
     .center-box {
       max-width: 440px;
-      margin: 60px auto;
+      margin: 56px auto;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -164,24 +434,24 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Forms & Buttons */
-    .form-group { margin-bottom: 12px; text-align: right; }
-    .form-group label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 5px; }
+    .form-group { margin-bottom: 12px; text-align: start; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; }
     .input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 0.93rem;
-      background: #fff;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--text);
       outline: none;
     }
     .input:focus, select:focus, textarea:focus { border-color: var(--primary); }
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 0.92rem;
+      padding: 10px 15px;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -191,17 +461,16 @@
       transition: 0.15s;
     }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-outline { background: var(--card); border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: #fee2e2; color: #dc2626; }
     .btn-block { width: 100%; }
 
     /* Admin Dashboard */
     .admin-header {
       background: #0f172a;
       color: #fff;
-      padding: 16px;
+      padding: 15px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -212,10 +481,21 @@
       display: flex;
       gap: 8px;
       margin: 16px 0;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .admin-tabs .btn { white-space: nowrap; flex: 1; }
+    .unread-badge {
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 800;
     }
     .admin-card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: #fff;
+      border: 1px solid #e2e8f0;
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 16px;
@@ -224,17 +504,53 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
+      padding: 11px 0;
+      border-bottom: 1px solid #e2e8f0;
       gap: 10px;
+      flex-wrap: wrap;
     }
     .admin-row:last-child { border-bottom: none; }
     .admin-actions { display: flex; gap: 6px; flex-shrink: 0; }
-    .preview-thumb {
-      width: 52px; height: 52px; border-radius: 8px; object-fit: cover; background: #f1f5f9;
+    .preview-thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: #f1f5f9; }
+
+    /* Theme & Layout Selector Cards in Admin */
+    .selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .choice-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: 0.15s;
+      background: #fff;
+      text-align: right;
+    }
+    .choice-card.selected {
+      border-color: #d97706;
+      background: #fffbeb;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.14);
+    }
+    .swatches { display: flex; gap: 6px; margin-bottom: 8px; }
+    .swatch { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.12); }
+
+    /* Feedback Card in Admin */
+    .fb-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .fb-card.unread {
+      border-right: 4px solid #d97706;
+      background: #fffdf7;
     }
 
-    /* Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0;
       background: rgba(15,23,42,0.55);
@@ -242,67 +558,129 @@
       align-items: center;
       justify-content: center;
       padding: 14px;
-      z-index: 50;
+      z-index: 70;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
       background: #fff;
+      color: #0f172a;
       width: 100%;
-      max-width: 460px;
+      max-width: 490px;
       border-radius: 18px;
       padding: 20px;
       max-height: 92vh;
       overflow-y: auto;
     }
-    .qr-box {
-      background: #fff;
-      padding: 16px;
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      margin: 14px 0;
+    .trans-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
     }
+    .qr-box { background: #fff; padding: 16px; border: 1px dashed #cbd5e1; border-radius: 14px; margin: 14px 0; }
     .qr-box canvas { max-width: 240px; height: auto; }
     .link-box {
-      background: #f1f5f9;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      word-break: break-all;
-      direction: ltr;
-      text-align: left;
-      margin-top: 6px;
+      background: #f1f5f9; padding: 9px 12px; border-radius: 8px;
+      font-size: 0.82rem; word-break: break-all; direction: ltr; text-align: left; margin-top: 6px;
     }
   </style>
 </head>
-<body>
+<body data-theme="bistro">
 
   <div id="app"></div>
 
-  <!-- مۆداڵی زیادکردن و دەستکاریکردنی خواردن -->
+  <!-- مۆداڵی چاتی ڕەخنە و پێشنیار بۆ موشتەری -->
+  <div id="feedbackChatModal" class="chat-modal">
+    <div class="chat-window">
+      <div class="chat-header">
+        <div>
+          <div id="chatTitle" style="font-weight:800;font-size:1rem;">ڕەخنە و پێشنیار</div>
+          <div id="chatSub" style="font-size:0.76rem;opacity:0.85;">ڕاستەوخۆ دەگاتە بەڕێوەبەری شوێنەکە</div>
+        </div>
+        <button onclick="closeFeedbackChat()" style="background:rgba(255,255,255,0.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1.1rem;">✕</button>
+      </div>
+      <div class="chat-body" id="chatBodyArea"></div>
+    </div>
+  </div>
+
+  <!-- مۆداڵی بەشەکان (بە ٣ زمان) -->
+  <div id="catModal" class="modal-backdrop">
+    <div class="modal-card" dir="rtl">
+      <h3 id="catModalTitle" style="margin-bottom:14px;">زیادکردنی بەش</h3>
+      <input type="hidden" id="fCatId" />
+      <div class="form-group">
+        <label>ناوی بەش بە کوردی (بنەڕەتی) *</label>
+        <input type="text" id="fCatName" class="input" style="background:#fff;" placeholder="بۆ نموونە: خواردنەوە ساردەکان" />
+      </div>
+      <div class="trans-box">
+        <div style="font-size:0.82rem;font-weight:700;color:#475569;margin-bottom:8px;">وەرگێڕانی زمانەکان (ئارەزوومەندانە - گەر بەتاڵ بێت کوردییەکە پیشان دەدات)</div>
+        <div class="form-group">
+          <label>ناوی بەش بە عەرەبی</label>
+          <input type="text" id="fCatNameAr" class="input" style="background:#fff;" placeholder="المشروبات الباردة" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>ناوی بەش بە ئینگلیزی</label>
+          <input type="text" id="fCatNameEn" class="input" dir="ltr" style="background:#fff;" placeholder="Cold Drinks" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>ژمارەی ڕیزبەندی</label>
+        <input type="number" id="fCatSort" class="input" style="background:#fff;" value="1" />
+      </div>
+      <div style="display:flex;gap:8px;margin-top:16px;">
+        <button id="btnSaveCatModal" class="btn btn-primary" style="flex:1;" onclick="submitCategoryModal()">خەزنکردن</button>
+        <button class="btn btn-outline" onclick="closeCatModal()">داخستن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مۆداڵی خواردنەکان (بە ٣ زمان) -->
   <div id="itemModal" class="modal-backdrop">
-    <div class="modal-card">
+    <div class="modal-card" dir="rtl">
       <h3 id="itemModalTitle" style="margin-bottom:14px;">زیادکردنی خواردن</h3>
       <input type="hidden" id="fItemId" />
       <div class="form-group">
         <label>بەش (کەرت)</label>
-        <select id="fItemCat"></select>
+        <select id="fItemCat" style="background:#fff;"></select>
       </div>
       <div class="form-group">
-        <label>ناوی خواردن *</label>
-        <input type="text" id="fItemName" class="input" placeholder="بۆ نموونە: پیتزای تێکەڵ" />
+        <label>ناوی خواردن (کوردی) *</label>
+        <input type="text" id="fItemName" class="input" style="background:#fff;" placeholder="بۆ نموونە: پیتزای تێکەڵ" />
       </div>
       <div class="form-group">
         <label>نرخ *</label>
-        <input type="text" id="fItemPrice" class="input" placeholder="بۆ نموونە: 8000" />
+        <input type="text" id="fItemPrice" class="input" style="background:#fff;" placeholder="بۆ نموونە: 8000" />
       </div>
       <div class="form-group">
-        <label>پێکهاتە یان وەسف (ئارەزوومەندانە)</label>
-        <textarea id="fItemDesc" rows="2" placeholder="پەنیر، قارچک، بیبەر..."></textarea>
+        <label>پێکهاتە یان وەسف (کوردی - ئارەزوومەندانە)</label>
+        <textarea id="fItemDesc" rows="2" style="background:#fff;" placeholder="پەنیر، قارچک، بیبەر..."></textarea>
       </div>
+
+      <div class="trans-box">
+        <div style="font-size:0.82rem;font-weight:700;color:#475569;margin-bottom:8px;">وەرگێڕانی عەرەبی و ئینگلیزی (ئارەزوومەندانە)</div>
+        <div class="form-group">
+          <label>ناو بە عەرەبی</label>
+          <input type="text" id="fItemNameAr" class="input" style="background:#fff;" placeholder="بيتزا مشكل" />
+        </div>
+        <div class="form-group">
+          <label>وەسف بە عەرەبی</label>
+          <input type="text" id="fItemDescAr" class="input" style="background:#fff;" placeholder="جبن، فطر، فلفل..." />
+        </div>
+        <div class="form-group">
+          <label>ناو بە ئینگلیزی</label>
+          <input type="text" id="fItemNameEn" class="input" dir="ltr" style="background:#fff;" placeholder="Mixed Pizza" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>وەسف بە ئینگلیزی</label>
+          <input type="text" id="fItemDescEn" class="input" dir="ltr" style="background:#fff;" placeholder="Cheese, mushroom, pepper..." />
+        </div>
+      </div>
+
       <div class="form-group">
-        <label>وێنەی خواردن (لە مۆبایل یان کۆمپیوتەرەوە هەڵیبژێرە)</label>
-        <input type="file" id="fItemFile" accept="image/*" class="input" />
-        <input type="text" id="fItemImgUrl" class="input" style="margin-top:6px;" placeholder="یان لینکی ڕاستەوخۆی وێنە دابنێ (ئارەزوومەندانە)" />
+        <label>وێنەی خواردن (لە مۆبایل یان کۆمپیوتەرەوە)</label>
+        <input type="file" id="fItemFile" accept="image/*" class="input" style="background:#fff;" />
+        <input type="text" id="fItemImgUrl" class="input" style="margin-top:6px;background:#fff;" placeholder="یان لینکی ڕاستەوخۆی وێنە (ئارەزوومەندانە)" />
       </div>
       <div class="form-group">
         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
@@ -319,23 +697,115 @@
 
   <script>
     // =====================================================
-    // گرنگ: لینکی Web App URL کە لە Google Apps Script وەرتگرت لێرە دابنێ:
+    // گرنگ: هەمان لینکی Web App URLـی خۆت لێرە دابنێرەوە:
     const API_URL = "https://script.google.com/macros/s/AKfycbw3MuUZT8RRmtDXUcUruWqc7lxjpwwAAZ3z7mhw2_FPRuQew80uJref8hNR2c5Rph17/exec";
     // =====================================================
+
+    const I18N = {
+      ckb: {
+        dir: 'rtl',
+        search: 'گەڕان بۆ خواردن یان خواردنەوە...',
+        all: 'هەموو',
+        other: 'جۆراوجۆر',
+        soldOut: 'تەواو بووە',
+        empty: 'هیچ خواردنێک لەم بەشەدا نەدۆزرایەوە.',
+        loading: 'مینیۆکە بار دەکرێت...',
+        disabled: 'ئەم مینیۆیە لە ئێستادا بە شێوەیەکی کاتی ڕاگیراوە.',
+        netErr: 'کێشەی هێڵ! تکایە دڵنیابە لە ئینتەرنێت و دووبارە هەوڵ بدەرەوە.',
+        fbBtn: 'ڕەخنە و پێشنیار',
+        fbTitle: 'ڕەخنە و پێشنیار',
+        fbSub: 'ڕاستەوخۆ دەگاتە بەڕێوەبەری شوێنەکە',
+        fbWelcome: 'سڵاو! خۆشحاڵ دەبین بە ناردنی هەر ڕەخنە، تێبینی یان پێشنیارێک بۆ باشترکردنی خزمەتگوزارییەکانمان.',
+        fbRate: 'هەڵسەنگاندنت:',
+        fbName: 'ناوەکەت (ئارەزوومەندانە)',
+        fbTable: 'ژمارەی مێز یان مۆبایل (ئارەزوومەندانە)',
+        fbMsg: 'ڕەخنە یان پێشنیارەکەت لێرە بنووسە...',
+        fbSend: 'ناردنی پەیام',
+        fbSending: 'دەنێردرێت...',
+        fbThanks: 'زۆر سوپاس! پەیامەکەت بە سەرکەوتوویی گەیشتە بەڕێوەبەر.',
+        fbNew: 'ناردنی پەیامێکی تر'
+      },
+      ar: {
+        dir: 'rtl',
+        search: 'ابحث عن طعام أو مشروب...',
+        all: 'الكل',
+        other: 'متنوعات',
+        soldOut: 'نفذت الكمية',
+        empty: 'لم يتم العثور على عناصر في هذا القسم.',
+        loading: 'جاري تحميل القائمة...',
+        disabled: 'هذه القائمة متوقفة مؤقتاً في الوقت الحالي.',
+        netErr: 'مشكلة في الاتصال! يرجى التحقق من الإنترنت والمحاولة مرة أخرى.',
+        fbBtn: 'آراء ومقترحات',
+        fbTitle: 'الآراء والمقترحات',
+        fbSub: 'تصل رسالتك مباشرة إلى إدارة المكان',
+        fbWelcome: 'مرحباً بك! يسعدنا سماع ملاحظاتك أو اقتراحاتك لتطوير خدماتنا للأفضل.',
+        fbRate: 'تقييمك:',
+        fbName: 'الاسم (اختياري)',
+        fbTable: 'رقم الطاولة أو الهاتف (اختياري)',
+        fbMsg: 'اكتب ملاحظتك أو اقتراحك هنا...',
+        fbSend: 'إرسال الرسالة',
+        fbSending: 'جاري الإرسال...',
+        fbThanks: 'شكراً جزيلاً! وصلت رسالتك إلى الإدارة بنجاح.',
+        fbNew: 'إرسال ملاحظة أخرى'
+      },
+      en: {
+        dir: 'ltr',
+        search: 'Search food or drinks...',
+        all: 'All',
+        other: 'Other',
+        soldOut: 'Sold Out',
+        empty: 'No items found in this section.',
+        loading: 'Loading menu...',
+        disabled: 'This menu is temporarily unavailable.',
+        netErr: 'Connection error! Please check your internet and try again.',
+        fbBtn: 'Feedback',
+        fbTitle: 'Feedback & Suggestions',
+        fbSub: 'Sent directly to management',
+        fbWelcome: 'Hello! We would love to hear your thoughts, feedback, or suggestions to improve our service.',
+        fbRate: 'Your Rating:',
+        fbName: 'Your Name (optional)',
+        fbTable: 'Table No. or Phone (optional)',
+        fbMsg: 'Write your comment or suggestion here...',
+        fbSend: 'Send Feedback',
+        fbSending: 'Sending...',
+        fbThanks: 'Thank you! Your message has been sent directly to the owner.',
+        fbNew: 'Send another message'
+      }
+    };
+
+    const THEMES_LIST = [
+      { id: 'bistro', name: '١. کلاسیکی خواردنگە (زێڕین و تاریک)', desc: 'گونجاو بۆ ڕێستۆرانت، برژاو و خواردنی خێرا', colors: ['#0f172a', '#d97706', '#fef3c7'] },
+      { id: 'cafe', name: '٢. کافێی مۆدێرن (ئێسپرێسۆ و کرێمی)', desc: 'ڕەنگی قاوەیی گەرم و کرێمی تایبەت بە کافێ و شیرینی', colors: ['#3e2723', '#99582a', '#faf5ef'] },
+      { id: 'gelato', name: '٣. ساردەمەنی و شیرینی (پەمەیی و فرێش)', desc: 'ڕەنگاوڕەنگ و زیندوو بۆ ئایسکرێم، شەربەت و کرێپ', colors: ['#ec4899', '#f43f5e', '#fff5f8'] },
+      { id: 'luxury', name: '٤. شەوانە و لوکس (ڕەش و زێڕینی شاهانە)', desc: 'شێوازی تاریک (Dark Mode) بۆ لاونج و کافێی شەوانە', colors: ['#0b0f19', '#eab308', '#151c2c'] },
+      { id: 'emerald', name: '٥. سەوزی سروشتی (زمڕودی و سپی)', desc: 'پاک و ئارامبەخش بۆ خواردنگەی خێزانی و تەندروست', colors: ['#065f46', '#059669', '#d1fae5'] }
+    ];
+
+    const LAYOUTS_LIST = [
+      { id: 'horizontal', name: 'کارتی ئاسۆیی هاوسەنگ', desc: 'وێنە لە تەنیشت ناو و نرخ (خێرا و ڕێکخراو)' },
+      { id: 'large', name: 'کارتی وێنە گەورە', desc: 'وێنەی گەورە و سەرنجڕاکێش لە سەرەوەی هەر خواردنێک' },
+      { id: 'twocol', name: 'تۆڕی دوو ستوونی مۆبایل', desc: 'دوو خواردن لە تەنیشت یەک (وەک ئەپەکانی دلیڤەری)' },
+      { id: 'minimal', name: 'لیستی کلاسیکی سادە', desc: 'شێوازی دەفتەری مینیۆی کلاسیک بۆ خوێندنەوەی خێرا' }
+    ];
 
     const params = new URLSearchParams(window.location.search);
     const CLIENT_ID = (params.get('id') || '').trim();
     const MODE = (params.get('mode') || '').trim().toLowerCase();
 
     let state = {
-      restaurant: { id: '', name: '', currency: 'د.ع' },
+      lang: 'ckb', // زمانی بنەڕەتی کوردییە
+      restaurant: { id: '', name: '', nameEn: '', nameAr: '', currency: 'د.ع' },
+      settings: { theme: 'bistro', layout: 'horizontal' },
       categories: [],
       items: [],
+      feedback: [],
       activeCat: 'ALL',
       search: '',
       adminPin: sessionStorage.getItem('pin_' + CLIENT_ID) || '',
       adminTab: 'items',
-      pendingBase64: ''
+      pendingBase64: '',
+      chatRating: 5,
+      chatSentText: ''
     };
 
     const appEl = document.getElementById('app');
@@ -348,36 +818,52 @@
         .replace(/"/g, '&quot;');
     }
 
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ckb[key] || '';
+    }
+
+    function loc(obj, baseField) {
+      if (!obj) return '';
+      if (state.lang === 'en') return obj[baseField + 'En'] || obj[baseField] || '';
+      if (state.lang === 'ar') return obj[baseField + 'Ar'] || obj[baseField] || '';
+      return obj[baseField] || '';
+    }
+
     function formatPrice(val, currency) {
+      let curr = currency || 'د.ع';
+      if (state.lang === 'en' && (curr === 'د.ع' || curr === 'دینار')) curr = 'IQD';
       const raw = String(val || '0').replace(/,/g, '').trim();
       const num = Number(raw);
       if (!isNaN(num) && raw !== '') {
-        return num.toLocaleString('en-US') + ' ' + (currency || 'د.ع');
+        return num.toLocaleString('en-US') + ' ' + escapeHtml(curr);
       }
-      return escapeHtml(val) + ' ' + escapeHtml(currency || '');
+      return escapeHtml(val) + ' ' + escapeHtml(curr);
     }
 
-    // بچووککردنەوەی خۆکاری وێنە پێش ناردن بۆ خێرایی و پاشەکەوتی درایڤ
+    function applyThemeAndLang() {
+      if (MODE === 'admin' || MODE === 'qr') {
+        document.body.setAttribute('data-theme', 'bistro');
+        document.documentElement.lang = 'ckb';
+        document.documentElement.dir = 'rtl';
+      } else {
+        document.body.setAttribute('data-theme', state.settings.theme || 'bistro');
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = I18N[state.lang].dir;
+      }
+    }
+
     function compressImageFile(file, maxSize = 700, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
-            let w = img.width;
-            let h = img.height;
-            if (w > h && w > maxSize) {
-              h = Math.round((h * maxSize) / w);
-              w = maxSize;
-            } else if (h >= w && h > maxSize) {
-              w = Math.round((w * maxSize) / h);
-              h = maxSize;
-            }
+            let w = img.width, h = img.height;
+            if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
+            else if (h >= w && h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
             const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
           img.onerror = reject;
@@ -391,11 +877,8 @@
     document.getElementById('fItemFile').addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) { state.pendingBase64 = ''; return; }
-      try {
-        state.pendingBase64 = await compressImageFile(file);
-      } catch (err) {
-        alert('کێشەیەک لە خوێندنەوەی وێنەکەدا هەبوو.');
-      }
+      try { state.pendingBase64 = await compressImageFile(file); }
+      catch (_) { alert('کێشەیەک لە خوێندنەوەی وێنەکەدا هەبوو.'); }
     });
 
     async function apiPost(payload) {
@@ -407,27 +890,25 @@
       return await res.json();
     }
 
-    // ==================== 1. دروستکەری QR Code بۆ خاوەن پڕۆژە ====================
+    // ==================== 1. دروستکەری QR Code ====================
     function renderQrGenerator() {
-      const baseUrl = window.location.origin + window.location.pathname;
+      applyThemeAndLang();
       appEl.innerHTML = `
         <div class="container" style="padding-top:28px;">
           <div class="center-box" style="max-width:540px;margin:0 auto;">
-            <h2>دروستکەری QR Code (بێ بەرامبەر و هەمیشەیی)</h2>
-            <p style="margin-bottom:16px;">ناساوەی (id) موشتەرییەکەت بنووسە بە هەمان شێوەی ناو Master Sheet بۆ دەرهێنانی QR بە کوالێتیی چاپ (1000px).</p>
+            <h2>دروستکەری QR Code</h2>
+            <p style="margin-bottom:16px;">ئایدیی (id) موشتەرییەکەت بنووسە بۆ دەرهێنانی QR بە کوالێتیی چاپ (1000px).</p>
             <div class="form-group">
               <label>ئایدی موشتەری (id)</label>
-              <input type="text" id="qrClientId" class="input" placeholder="بۆ نموونە: rozh-cafe" oninput="updateQrPreview()" />
+              <input type="text" id="qrClientId" class="input" placeholder="بۆ نموونە: lava-cafe" oninput="updateQrPreview()" />
             </div>
             <div id="qrResultArea" style="display:none;">
-              <div class="qr-box">
-                <canvas id="qrCanvas"></canvas>
-              </div>
+              <div class="qr-box"><canvas id="qrCanvas"></canvas></div>
               <button class="btn btn-primary btn-block" onclick="downloadQrPng()">داگرتنی وێنەی QR بە کوالێتی بەرز (PNG)</button>
               <div style="text-align:right;margin-top:16px;">
                 <label style="font-size:0.84rem;font-weight:700;">١. لینکی مینیۆی خەڵک (لەناو QRـەکەدایە):</label>
                 <div id="lblPublicLink" class="link-box"></div>
-                <label style="font-size:0.84rem;font-weight:700;display:block;margin-top:10px;">٢. لینکی شاشەی خاوەن خواردنگە (بینێرە بۆ خاوەنەکەی):</label>
+                <label style="font-size:0.84rem;font-weight:700;display:block;margin-top:10px;">٢. لینکی شاشەی خاوەن خواردنگە:</label>
                 <div id="lblAdminLink" class="link-box"></div>
               </div>
             </div>
@@ -436,156 +917,152 @@
       `;
     }
 
-    let qrInstance = null;
     window.updateQrPreview = function() {
       const id = document.getElementById('qrClientId').value.trim();
       const area = document.getElementById('qrResultArea');
       if (!id) { area.style.display = 'none'; return; }
       area.style.display = 'block';
-
       const base = window.location.origin + window.location.pathname;
       const pubUrl = base + '?id=' + encodeURIComponent(id);
-      const admUrl = pubUrl + '&mode=admin';
-
       document.getElementById('lblPublicLink').textContent = pubUrl;
-      document.getElementById('lblAdminLink').textContent = admUrl;
-
-      qrInstance = new QRious({
-        element: document.getElementById('qrCanvas'),
-        value: pubUrl,
-        size: 1000,
-        padding: 50,
-        level: 'H'
-      });
+      document.getElementById('lblAdminLink').textContent = pubUrl + '&mode=admin';
+      new QRious({ element: document.getElementById('qrCanvas'), value: pubUrl, size: 1000, padding: 50, level: 'H' });
     };
 
     window.downloadQrPng = function() {
       const id = document.getElementById('qrClientId').value.trim() || 'menu';
-      const canvas = document.getElementById('qrCanvas');
       const link = document.createElement('a');
       link.download = 'QR-' + id + '.png';
-      link.href = canvas.toDataURL('image/png');
+      link.href = document.getElementById('qrCanvas').toDataURL('image/png');
       link.click();
     };
 
-    // ==================== 2. شاشەی مینیۆی گشتی (Customer View) ====================
+    // ==================== 2. شاشەی مینیۆی موشتەری ====================
     async function initCustomerMenu() {
+      applyThemeAndLang();
       if (!CLIENT_ID) {
-        appEl.innerHTML = `
-          <div class="container">
-            <div class="center-box">
-              <h2>مینیۆی دیجیتاڵی</h2>
-              <p>تکایە QR کۆدی سەر مێزی خواردنگە یان کافێکە سکان بکە بۆ بینینی مینیۆ.</p>
-            </div>
-          </div>`;
+        appEl.innerHTML = `<div class="container"><div class="center-box"><h2>مینیۆی دیجیتاڵی</h2><p>تکایە QR کۆدی سەر مێزی خواردنگە یان کافێکە سکان بکە بۆ بینینی مینیۆ.</p></div></div>`;
         return;
       }
 
-      appEl.innerHTML = `
-        <div class="container">
-          <div class="center-box">
-            <div class="spinner"></div>
-            <p>مینیۆکە بار دەکرێت...</p>
-          </div>
-        </div>`;
+      appEl.innerHTML = `<div class="container"><div class="center-box"><div class="spinner"></div><p>${escapeHtml(t('loading'))}</p></div></div>`;
 
       try {
         const res = await fetch(API_URL + '?id=' + encodeURIComponent(CLIENT_ID));
         const data = await res.json();
 
         if (!data.ok) {
-          if (data.code === 'DISABLED') {
-            appEl.innerHTML = `
-              <div class="container">
-                <div class="center-box">
-                  <h2>${escapeHtml(data.restaurantName || 'مینیۆی دیجیتاڵی')}</h2>
-                  <p>ئەم مینیۆیە لە ئێستادا بە شێوەیەکی کاتی ڕاگیراوە.</p>
-                </div>
-              </div>`;
-            return;
-          }
-          appEl.innerHTML = `<div class="container"><div class="center-box"><h2>ببوورە</h2><p>${escapeHtml(data.message)}</p></div></div>`;
+          const msg = data.code === 'DISABLED' ? t('disabled') : (data.message || '');
+          appEl.innerHTML = `<div class="container"><div class="center-box"><h2>${escapeHtml(data.restaurantName || 'مینیۆی دیجیتاڵی')}</h2><p>${escapeHtml(msg)}</p></div></div>`;
           return;
         }
 
         state.restaurant = data.restaurant;
-        state.categories = data.categories;
-        state.items = data.items;
-        document.title = data.restaurant.name || 'مینیۆی دیجیتاڵی';
+        state.settings = data.settings || { theme: 'bistro', layout: 'horizontal' };
+        state.categories = data.categories || [];
+        state.items = data.items || [];
+        applyThemeAndLang();
         renderCustomerMenu();
       } catch (err) {
-        appEl.innerHTML = `<div class="container"><div class="center-box"><h2>کێشەی هێڵ</h2><p>تکایە دڵنیابە لە هێڵی ئینتەرنێت و دووبارە هەوڵ بدەرەوە.</p></div></div>`;
+        appEl.innerHTML = `<div class="container"><div class="center-box"><p>${escapeHtml(t('netErr'))}</p></div></div>`;
       }
     }
 
+    window.setLanguage = function(lang) {
+      state.lang = lang;
+      applyThemeAndLang();
+      renderCustomerMenu();
+    };
+
     function renderCustomerMenu() {
+      const restTitle = loc(state.restaurant, 'name') || state.restaurant.name;
+      document.title = restTitle || 'مینیۆی دیجیتاڵی';
+
       const cats = state.categories;
       const q = state.search.trim().toLowerCase();
+      const layoutClass = 'layout-' + (state.settings.layout || 'horizontal');
 
       const filteredItems = state.items.filter(it => {
         const matchCat = state.activeCat === 'ALL' || it.categoryId === state.activeCat;
-        const matchSearch = !q || it.name.toLowerCase().includes(q) || it.description.toLowerCase().includes(q);
-        return matchCat && matchSearch;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const n = loc(it, 'name').toLowerCase();
+        const d = loc(it, 'desc').toLowerCase();
+        return n.includes(q) || d.includes(q) || it.name.toLowerCase().includes(q);
       });
 
       let sectionsHtml = '';
       if (filteredItems.length === 0) {
-        sectionsHtml = `<div class="center-box" style="margin-top:24px;"><p>هیچ خواردنێک لەم بەشەدا نەدۆزرایەوە.</p></div>`;
+        sectionsHtml = `<div class="center-box" style="margin-top:24px;"><p>${escapeHtml(t('empty'))}</p></div>`;
       } else if (state.activeCat !== 'ALL' || q) {
-        sectionsHtml = `<div class="menu-grid" style="margin-top:12px;">${filteredItems.map(renderItemCard).join('')}</div>`;
+        sectionsHtml = `<div class="menu-grid ${layoutClass}" style="margin-top:12px;">${filteredItems.map(renderItemCard).join('')}</div>`;
       } else {
-        // پۆلێنکردن بەپێی بەشەکان
         cats.forEach(cat => {
           const catItems = filteredItems.filter(it => it.categoryId === cat.id);
           if (catItems.length > 0) {
             sectionsHtml += `
-              <h2 class="section-title">${escapeHtml(cat.name)}</h2>
-              <div class="menu-grid">${catItems.map(renderItemCard).join('')}</div>
+              <h2 class="section-title">${escapeHtml(loc(cat, 'name'))}</h2>
+              <div class="menu-grid ${layoutClass}">${catItems.map(renderItemCard).join('')}</div>
             `;
           }
         });
         const uncategorized = filteredItems.filter(it => !cats.some(c => c.id === it.categoryId));
         if (uncategorized.length > 0) {
           sectionsHtml += `
-            <h2 class="section-title">جۆراوجۆر</h2>
-            <div class="menu-grid">${uncategorized.map(renderItemCard).join('')}</div>
+            <h2 class="section-title">${escapeHtml(t('other'))}</h2>
+            <div class="menu-grid ${layoutClass}">${uncategorized.map(renderItemCard).join('')}</div>
           `;
         }
       }
 
       appEl.innerHTML = `
         <header class="hero">
-          <h1>${escapeHtml(state.restaurant.name)}</h1>
+          <div class="lang-bar">
+            <button class="lang-btn ${state.lang === 'ckb' ? 'active' : ''}" onclick="setLanguage('ckb')">کوردی</button>
+            <button class="lang-btn ${state.lang === 'ar' ? 'active' : ''}" onclick="setLanguage('ar')">العربية</button>
+            <button class="lang-btn ${state.lang === 'en' ? 'active' : ''}" onclick="setLanguage('en')">English</button>
+          </div>
+          <h1>${escapeHtml(restTitle)}</h1>
           <div class="search-box">
-            <input type="text" id="searchInput" placeholder="گەڕان بۆ خواردن یان خواردنەوە..." value="${escapeHtml(state.search)}" oninput="onSearchChange(this.value)" />
+            <input type="text" id="searchInput" placeholder="${escapeHtml(t('search'))}" value="${escapeHtml(state.search)}" oninput="onSearchChange(this.value)" />
           </div>
         </header>
+
         <div class="container">
           <div class="cat-bar">
-            <button class="cat-btn ${state.activeCat === 'ALL' ? 'active' : ''}" onclick="selectCategory('ALL')">هەموو</button>
+            <button class="cat-btn ${state.activeCat === 'ALL' ? 'active' : ''}" onclick="selectCategory('ALL')">${escapeHtml(t('all'))}</button>
             ${cats.map(c => `
-              <button class="cat-btn ${state.activeCat === c.id ? 'active' : ''}" onclick="selectCategory('${escapeHtml(c.id)}')">${escapeHtml(c.name)}</button>
+              <button class="cat-btn ${state.activeCat === c.id ? 'active' : ''}" onclick="selectCategory('${escapeHtml(c.id)}')">${escapeHtml(loc(c, 'name'))}</button>
             `).join('')}
           </div>
           <div id="menuSections">${sectionsHtml}</div>
         </div>
+
+        <button class="fab-feedback" onclick="openFeedbackChat()">
+          <span>💬</span>
+          <span>${escapeHtml(t('fbBtn'))}</span>
+        </button>
       `;
     }
 
     function renderItemCard(it) {
+      const title = loc(it, 'name');
+      const desc = (state.lang === 'en' ? (it.descEn || it.description) : state.lang === 'ar' ? (it.descAr || it.description) : it.description) || '';
+      const isMinimal = state.settings.layout === 'minimal';
+
       const imgPart = it.imageUrl
-        ? `<img class="item-img" src="${escapeHtml(it.imageUrl)}" alt="${escapeHtml(it.name)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.outerHTML='<div class=\\'item-img\\'>🍽️</div>'" />`
-        : `<div class="item-img">🍽️</div>`;
+        ? `<img class="item-img" src="${escapeHtml(it.imageUrl)}" alt="${escapeHtml(title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.outerHTML='<div class=\\'item-img ${isMinimal ? 'no-photo' : ''}\\'>🍽️</div>'" />`
+        : `<div class="item-img ${isMinimal ? 'no-photo' : ''}">🍽️</div>`;
 
       return `
         <div class="item-card ${!it.available ? 'sold-out' : ''}">
           ${imgPart}
           <div class="item-info">
-            <div class="item-name">${escapeHtml(it.name)}</div>
-            ${it.description ? `<div class="item-desc">${escapeHtml(it.description)}</div>` : ''}
+            <div class="item-name">${escapeHtml(title)}</div>
+            ${desc ? `<div class="item-desc">${escapeHtml(desc)}</div>` : ''}
             <div class="item-bottom">
               <span class="price-tag">${formatPrice(it.price, state.restaurant.currency)}</span>
-              ${!it.available ? `<span class="badge-soldout">تەواو بووە</span>` : ''}
+              ${!it.available ? `<span class="badge-soldout">${escapeHtml(t('soldOut'))}</span>` : ''}
             </div>
           </div>
         </div>
@@ -601,14 +1078,99 @@
       state.search = val;
       renderCustomerMenu();
       const input = document.getElementById('searchInput');
-      if (input) {
-        input.focus();
-        input.setSelectionRange(val.length, val.length);
+      if (input) { input.focus(); input.setSelectionRange(val.length, val.length); }
+    };
+
+    // ==================== چاتی ڕەخنە و پێشنیاری موشتەری ====================
+    window.openFeedbackChat = function() {
+      document.getElementById('chatTitle').textContent = t('fbTitle');
+      document.getElementById('chatSub').textContent = t('fbSub');
+      renderFeedbackChatBody();
+      document.getElementById('feedbackChatModal').classList.add('open');
+    };
+
+    window.closeFeedbackChat = function() {
+      document.getElementById('feedbackChatModal').classList.remove('open');
+    };
+
+    window.pickStar = function(n) {
+      state.chatRating = n;
+      const stars = document.querySelectorAll('#starPicker span');
+      stars.forEach((s, idx) => s.classList.toggle('on', idx < n));
+    };
+
+    window.resetFeedbackChat = function() {
+      state.chatSentText = '';
+      state.chatRating = 5;
+      renderFeedbackChatBody();
+    };
+
+    function renderFeedbackChatBody() {
+      const box = document.getElementById('chatBodyArea');
+      box.dir = I18N[state.lang].dir;
+
+      if (state.chatSentText) {
+        box.innerHTML = `
+          <div class="chat-bubble-bot">${escapeHtml(t('fbWelcome'))}</div>
+          <div class="chat-bubble-user">${escapeHtml(state.chatSentText)}</div>
+          <div class="chat-bubble-bot" style="border:1px solid var(--primary);font-weight:600;">✅ ${escapeHtml(t('fbThanks'))}</div>
+          <button class="btn btn-outline btn-block" style="margin-top:8px;" onclick="resetFeedbackChat()">${escapeHtml(t('fbNew'))}</button>
+        `;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="chat-bubble-bot">${escapeHtml(t('fbWelcome'))}</div>
+        <div class="form-group" style="margin-bottom:4px;">
+          <label>${escapeHtml(t('fbRate'))}</label>
+          <div class="star-picker" id="starPicker">
+            ${[1,2,3,4,5].map(n => `<span class="${n <= state.chatRating ? 'on' : ''}" onclick="pickStar(${n})">★</span>`).join('')}
+          </div>
+        </div>
+        <input type="text" id="fbSender" class="input" placeholder="${escapeHtml(t('fbName'))}" />
+        <input type="text" id="fbTable" class="input" placeholder="${escapeHtml(t('fbTable'))}" />
+        <textarea id="fbMessage" rows="3" placeholder="${escapeHtml(t('fbMsg'))}"></textarea>
+        <button id="btnSendFb" class="btn btn-primary btn-block" onclick="sendCustomerFeedback()">${escapeHtml(t('fbSend'))}</button>
+      `;
+    }
+
+    window.sendCustomerFeedback = async function() {
+      const msg = document.getElementById('fbMessage').value.trim();
+      if (!msg) { document.getElementById('fbMessage').focus(); return; }
+      const sender = document.getElementById('fbSender').value.trim();
+      const tableOrPhone = document.getElementById('fbTable').value.trim();
+
+      const btn = document.getElementById('btnSendFb');
+      btn.disabled = true;
+      btn.textContent = t('fbSending');
+
+      try {
+        const res = await apiPost({
+          action: 'submitFeedback',
+          clientId: CLIENT_ID,
+          senderName: sender,
+          tableOrPhone: tableOrPhone,
+          rating: state.chatRating,
+          message: msg
+        });
+        if (res.ok) {
+          state.chatSentText = msg;
+          renderFeedbackChatBody();
+        } else {
+          alert(res.message || 'هەڵەیەک ڕوویدا');
+          btn.disabled = false;
+          btn.textContent = t('fbSend');
+        }
+      } catch (e) {
+        alert(t('netErr'));
+        btn.disabled = false;
+        btn.textContent = t('fbSend');
       }
     };
 
-    // ==================== 3. شاشەی خاوەن خواردنگە (Owner Admin Panel) ====================
+    // ==================== 3. داشبۆردی خاوەن خواردنگە (Admin) ====================
     async function initAdminMode() {
+      applyThemeAndLang();
       if (!CLIENT_ID) {
         appEl.innerHTML = `<div class="container"><div class="center-box"><h2>هەڵە</h2><p>ناونیشانی خواردنگە (?id=...) لە لینکەکەدا نییە.</p></div></div>`;
         return;
@@ -625,10 +1187,10 @@
         <div class="container">
           <div class="center-box">
             <h2>چوونەژوورەوەی خاوەن خواردنگە</h2>
-            <p style="margin-bottom:16px;">کۆدی نهێنی (PIN) بنووسە بۆ دەستکاریکردنی بەش و خواردن و نرخەکان.</p>
-            ${errMsg ? `<p style="color:var(--danger);font-weight:700;margin-bottom:10px;">${escapeHtml(errMsg)}</p>` : ''}
+            <p style="margin-bottom:16px;">کۆدی نهێنی (PIN) بنووسە بۆ بەڕێوەبردنی خواردن، دیزاین و پێشنیارەکان.</p>
+            ${errMsg ? `<p style="color:#dc2626;font-weight:700;margin-bottom:10px;">${escapeHtml(errMsg)}</p>` : ''}
             <div class="form-group">
-              <input type="password" id="pinInput" class="input" placeholder="کۆدی PIN..." style="text-align:center;font-size:1.1rem;" onkeydown="if(event.key==='Enter')loginWithPin()" />
+              <input type="password" id="pinInput" class="input" placeholder="کۆدی PIN..." style="text-align:center;font-size:1.1rem;background:#fff;" onkeydown="if(event.key==='Enter')loginWithPin()" />
             </div>
             <button id="btnLogin" class="btn btn-primary btn-block" onclick="loginWithPin()">چوونەژوورەوە</button>
           </div>
@@ -645,6 +1207,14 @@
       await verifyAndLoadAdmin(pin);
     };
 
+    function syncAdminState(data) {
+      state.restaurant = data.restaurant;
+      state.settings = data.settings || { theme: 'bistro', layout: 'horizontal' };
+      state.categories = data.categories || [];
+      state.items = data.items || [];
+      state.feedback = data.feedback || [];
+    }
+
     async function verifyAndLoadAdmin(pin) {
       try {
         const data = await apiPost({ action: 'verifyPin', clientId: CLIENT_ID, pin: pin });
@@ -656,14 +1226,36 @@
         }
         state.adminPin = pin;
         sessionStorage.setItem('pin_' + CLIENT_ID, pin);
-        state.restaurant = data.restaurant;
-        state.categories = data.categories;
-        state.items = data.items;
+        syncAdminState(data);
         renderAdminDashboard();
       } catch (err) {
         renderAdminLogin('کێشەی پەیوەندی بە سێرڤەرەوە هەیە.');
       }
     }
+
+    // پشکنینی خۆکار هەر ٢٠ چرکە جارێک بۆ هاتنی ڕەخنە و پێشنیاری نوێ
+    setInterval(async () => {
+      if (MODE === 'admin' && state.adminPin && CLIENT_ID) {
+        try {
+          const data = await apiPost({ action: 'verifyPin', clientId: CLIENT_ID, pin: state.adminPin });
+          if (data.ok) {
+            const oldTotal = state.feedback.length;
+            const oldUnread = state.feedback.filter(f => f.status !== 'READ').length;
+            state.feedback = data.feedback || [];
+            const newUnread = state.feedback.filter(f => f.status !== 'READ').length;
+
+            const badge = document.getElementById('fbUnreadBadge');
+            if (badge) {
+              badge.textContent = newUnread;
+              badge.style.display = newUnread > 0 ? 'inline-block' : 'none';
+            }
+            if (state.adminTab === 'feedback' && (state.feedback.length !== oldTotal || newUnread !== oldUnread)) {
+              renderAdminDashboard();
+            }
+          }
+        } catch (_) {}
+      }
+    }, 20000);
 
     window.logoutAdmin = function() {
       sessionStorage.removeItem('pin_' + CLIENT_ID);
@@ -671,49 +1263,29 @@
       renderAdminLogin();
     };
 
+    window.switchAdminTab = function(tab) {
+      state.adminTab = tab;
+      renderAdminDashboard();
+    };
+
     function renderAdminDashboard() {
       const pubLink = window.location.origin + window.location.pathname + '?id=' + encodeURIComponent(CLIENT_ID);
+      const unreadCount = state.feedback.filter(f => f.status !== 'READ').length;
 
       let contentHtml = '';
-      if (state.adminTab === 'categories') {
-        contentHtml = `
-          <div class="admin-card">
-            <h3 style="margin-bottom:12px;">زیادکردنی بەشی نوێ</h3>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <input type="text" id="newCatName" class="input" style="flex:2;min-width:180px;" placeholder="ناوی بەش (بۆ نموونە: برژاوەکان)" />
-              <input type="number" id="newCatSort" class="input" style="width:95px;" placeholder="ڕیزبەندی" value="${state.categories.length + 1}" />
-              <button id="btnAddCat" class="btn btn-primary" onclick="saveCategoryAction()">+ زیادکردن</button>
-            </div>
-          </div>
 
-          <div class="admin-card">
-            <h3 style="margin-bottom:10px;">بەشەکانی ئێستا (${state.categories.length})</h3>
-            ${state.categories.length === 0 ? `<p style="color:var(--muted);">هیچ بەشێک زیاد نەکراوە. سەرەتا بەشێک زیاد بکە.</p>` : ''}
-            ${state.categories.map(c => `
-              <div class="admin-row">
-                <div>
-                  <strong>${escapeHtml(c.name)}</strong>
-                  <span style="color:var(--muted);font-size:0.82rem;margin-right:6px;">(ڕیزبەندی: ${c.sortOrder})</span>
-                </div>
-                <div class="admin-actions">
-                  <button class="btn btn-outline" onclick="promptEditCategory('${escapeHtml(c.id)}')">دەستکاری</button>
-                  <button class="btn btn-danger" onclick="removeCategory('${escapeHtml(c.id)}')">سڕینەوە</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      } else {
+      // تابی ١: خواردنەکان
+      if (state.adminTab === 'items') {
         contentHtml = `
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <h3>خواردنەکان (${state.items.length})</h3>
             <button class="btn btn-primary" onclick="openItemModal()">+ زیادکردنی خواردن</button>
           </div>
-
           <div class="admin-card">
-            ${state.items.length === 0 ? `<p style="color:var(--muted);">هیچ خواردنێک زیاد نەکراوە.</p>` : ''}
+            ${state.items.length === 0 ? `<p style="color:#64748b;">هیچ خواردنێک زیاد نەکراوە.</p>` : ''}
             ${state.items.map(it => {
               const catObj = state.categories.find(c => c.id === it.categoryId);
+              const langs = [it.nameAr ? 'عەرەبی' : '', it.nameEn ? 'EN' : ''].filter(Boolean).join(' • ');
               return `
                 <div class="admin-row">
                   <div style="display:flex;align-items:center;gap:10px;">
@@ -721,9 +1293,13 @@
                       ? `<img class="preview-thumb" src="${escapeHtml(it.imageUrl)}" referrerpolicy="no-referrer" onerror="this.style.display='none'" />`
                       : `<div class="preview-thumb" style="display:flex;align-items:center;justify-content:center;">🍽️</div>`}
                     <div>
-                      <div style="font-weight:700;">${escapeHtml(it.name)} ${!it.available ? '<span class="badge-soldout">تەواو بووە</span>' : ''}</div>
-                      <div style="font-size:0.83rem;color:var(--muted);">
+                      <div style="font-weight:700;">
+                        ${escapeHtml(it.name)}
+                        ${!it.available ? '<span class="badge-soldout">تەواو بووە</span>' : ''}
+                      </div>
+                      <div style="font-size:0.82rem;color:#64748b;">
                         ${escapeHtml(catObj ? catObj.name : 'بێ بەش')} • ${formatPrice(it.price, state.restaurant.currency)}
+                        ${langs ? ` • <span style="color:#059669;">(${langs})</span>` : ''}
                       </div>
                     </div>
                   </div>
@@ -738,10 +1314,113 @@
         `;
       }
 
+      // تابی ٢: بەشەکان
+      else if (state.adminTab === 'categories') {
+        contentHtml = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3>بەشەکان (${state.categories.length})</h3>
+            <button class="btn btn-primary" onclick="openCatModal()">+ زیادکردنی بەش</button>
+          </div>
+          <div class="admin-card">
+            ${state.categories.length === 0 ? `<p style="color:#64748b;">هیچ بەشێک زیاد نەکراوە. سەرەتا بەشێک دروست بکە.</p>` : ''}
+            ${state.categories.map(c => `
+              <div class="admin-row">
+                <div>
+                  <div style="font-weight:700;">${escapeHtml(c.name)} <span style="color:#64748b;font-size:0.82rem;">(ڕیزبەندی: ${c.sortOrder})</span></div>
+                  ${(c.nameAr || c.nameEn) ? `<div style="font-size:0.8rem;color:#64748b;">${escapeHtml(c.nameAr || '—')} | ${escapeHtml(c.nameEn || '—')}</div>` : ''}
+                </div>
+                <div class="admin-actions">
+                  <button class="btn btn-outline" onclick="openCatModal('${escapeHtml(c.id)}')">دەستکاری</button>
+                  <button class="btn btn-danger" onclick="removeCategory('${escapeHtml(c.id)}')">سڕینەوە</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      // تابی ٣: پێشنیارەکان (چاتی موشتەری)
+      else if (state.adminTab === 'feedback') {
+        contentHtml = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+            <h3>ڕەخنە و پێشنیاری موشتەرییەکان (${state.feedback.length})</h3>
+            <div style="display:flex;gap:8px;">
+              ${unreadCount > 0 ? `<button class="btn btn-outline" onclick="markReadAction('ALL')">✓ خوێندنەوەی هەمووی</button>` : ''}
+              <button class="btn btn-outline" onclick="manualRefreshFeedback()">🔄 نوێکردنەوە</button>
+            </div>
+          </div>
+          ${state.feedback.length === 0 ? `<div class="admin-card"><p style="color:#64748b;">تائێستا هیچ پەیام و پێشنیارێک نەنێردراوە. (پەیامی نوێ خۆکارانە دێتە ئێرە)</p></div>` : ''}
+          ${state.feedback.map(fb => `
+            <div class="fb-card ${fb.status !== 'READ' ? 'unread' : ''}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+                <div>
+                  <span style="font-weight:800;">${escapeHtml(fb.senderName || 'موشتەری')}</span>
+                  ${fb.tableOrPhone ? `<span style="font-size:0.82rem;background:#f1f5f9;padding:2px 8px;border-radius:6px;margin-right:6px;">${escapeHtml(fb.tableOrPhone)}</span>` : ''}
+                  <span style="color:#f59e0b;margin-right:6px;">${'★'.repeat(fb.rating || 5)}${'☆'.repeat(5 - (fb.rating || 5))}</span>
+                </div>
+                <span style="font-size:0.78rem;color:#64748b;direction:ltr;">${escapeHtml(fb.createdAt)}</span>
+              </div>
+              <p style="font-size:0.94rem;line-height:1.6;margin-bottom:10px;white-space:pre-wrap;">${escapeHtml(fb.message)}</p>
+              <div style="display:flex;gap:8px;justify-content:flex-end;">
+                ${fb.status !== 'READ' ? `<button class="btn btn-outline" style="padding:6px 12px;font-size:0.82rem;" onclick="markReadAction('${escapeHtml(fb.id)}')">نیشانەکردن وەک خوێندراوە</button>` : ''}
+                <button class="btn btn-danger" style="padding:6px 12px;font-size:0.82rem;" onclick="deleteFeedbackAction('${escapeHtml(fb.id)}')">سڕینەوە</button>
+              </div>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      // تابی ٤: دیزاین و شێواز
+      else if (state.adminTab === 'design') {
+        contentHtml = `
+          <div class="admin-card">
+            <h3 style="margin-bottom:6px;">١. هەڵبژاردنی دیزاین و ڕەنگی مینیۆ (٥ تێمی پڕۆفیشناڵ)</h3>
+            <p style="font-size:0.85rem;color:#64748b;margin-bottom:10px;">هەر دیزاینێک هەڵبژێریت ڕاستەوخۆ ڕەنگ و شێوازی مینیۆکە لای موشتەری دەگۆڕێت.</p>
+            <div class="selector-grid">
+              ${THEMES_LIST.map(th => `
+                <div class="choice-card ${state.settings.theme === th.id ? 'selected' : ''}" onclick="selectAdminTheme('${th.id}')">
+                  <div class="swatches">
+                    ${th.colors.map(c => `<span class="swatch" style="background:${c};"></span>`).join('')}
+                  </div>
+                  <div style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">${escapeHtml(th.name)}</div>
+                  <div style="font-size:0.8rem;color:#64748b;line-height:1.4;">${escapeHtml(th.desc)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3 style="margin-bottom:6px;">٢. شێوازی پیشاندانی کاڵاکان لای موشتەری</h3>
+            <p style="font-size:0.85rem;color:#64748b;margin-bottom:10px;">شێوازی ڕیزبوونی کارت و وێنەی خواردنەکان لەسەر مۆبایلی موشتەری دیاری بکە.</p>
+            <div class="selector-grid">
+              ${LAYOUTS_LIST.map(ly => `
+                <div class="choice-card ${state.settings.layout === ly.id ? 'selected' : ''}" onclick="selectAdminLayout('${ly.id}')">
+                  <div style="font-weight:800;font-size:0.93rem;margin-bottom:4px;">${escapeHtml(ly.name)}</div>
+                  <div style="font-size:0.8rem;color:#64748b;line-height:1.4;">${escapeHtml(ly.desc)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3 style="margin-bottom:10px;">٣. ناوی خواردنگە بە عەرەبی و ئینگلیزی (ئارەزوومەندانە)</h3>
+            <div class="form-group">
+              <label>ناوی خواردنگە بە عەرەبی</label>
+              <input type="text" id="setRestAr" class="input" style="background:#fff;" value="${escapeHtml(state.restaurant.nameAr || '')}" placeholder="بۆ نموونە: كافيه ومطعم لافا" />
+            </div>
+            <div class="form-group">
+              <label>ناوی خواردنگە بە ئینگلیزی</label>
+              <input type="text" id="setRestEn" class="input" dir="ltr" style="background:#fff;" value="${escapeHtml(state.restaurant.nameEn || '')}" placeholder="Lava Cafe & Restaurant" />
+            </div>
+            <button id="btnSaveDesign" class="btn btn-primary btn-block" style="margin-top:8px;" onclick="saveDesignSettings()">خەزنکردنی دیزاین و شێواز</button>
+          </div>
+        `;
+      }
+
       appEl.innerHTML = `
         <div class="admin-header">
           <div>
-            <div style="font-size:0.8rem;opacity:0.8;">بەڕێوەبردنی مینیۆ</div>
+            <div style="font-size:0.78rem;opacity:0.8;">داشبۆردی بەڕێوەبردن</div>
             <div style="font-size:1.15rem;font-weight:800;">${escapeHtml(state.restaurant.name)}</div>
           </div>
           <div style="display:flex;gap:8px;">
@@ -751,71 +1430,132 @@
         </div>
         <div class="container">
           <div class="admin-tabs">
-            <button class="btn ${state.adminTab === 'items' ? 'btn-primary' : 'btn-outline'}" style="flex:1;" onclick="switchAdminTab('items')">خواردنەکان</button>
-            <button class="btn ${state.adminTab === 'categories' ? 'btn-primary' : 'btn-outline'}" style="flex:1;" onclick="switchAdminTab('categories')">بەشەکان (کەرتەکان)</button>
+            <button class="btn ${state.adminTab === 'items' ? 'btn-primary' : 'btn-outline'}" onclick="switchAdminTab('items')">🍽️ خواردنەکان</button>
+            <button class="btn ${state.adminTab === 'categories' ? 'btn-primary' : 'btn-outline'}" onclick="switchAdminTab('categories')">📂 بەشەکان</button>
+            <button class="btn ${state.adminTab === 'feedback' ? 'btn-primary' : 'btn-outline'}" onclick="switchAdminTab('feedback')">
+              💬 پێشنیارەکان
+              <span id="fbUnreadBadge" class="unread-badge" style="display:${unreadCount > 0 ? 'inline-block' : 'none'};">${unreadCount}</span>
+            </button>
+            <button class="btn ${state.adminTab === 'design' ? 'btn-primary' : 'btn-outline'}" onclick="switchAdminTab('design')">🎨 دیزاین و شێواز</button>
           </div>
           ${contentHtml}
         </div>
       `;
     }
 
-    window.switchAdminTab = function(tab) {
-      state.adminTab = tab;
+    // کردارەکانی دیزاین
+    window.selectAdminTheme = function(themeId) {
+      state.settings.theme = themeId;
       renderAdminDashboard();
     };
-
-    window.saveCategoryAction = async function(existingId = '', customName = '', customSort = '') {
-      const name = existingId ? customName : document.getElementById('newCatName').value.trim();
-      const sortOrder = existingId ? customSort : document.getElementById('newCatSort').value;
-      if (!name) { alert('تکایە ناوی بەشەکە بنووسە'); return; }
-
-      const btn = document.getElementById('btnAddCat');
-      if (btn) { btn.disabled = true; btn.textContent = '...'; }
-
-      const data = await apiPost({
-        action: 'saveCategory',
-        clientId: CLIENT_ID,
-        pin: state.adminPin,
-        category: { id: existingId, name: name, sortOrder: Number(sortOrder || 1) }
-      });
-
-      if (!data.ok) { alert(data.message); renderAdminDashboard(); return; }
-      state.categories = data.categories;
-      state.items = data.items;
+    window.selectAdminLayout = function(layoutId) {
+      state.settings.layout = layoutId;
       renderAdminDashboard();
     };
-
-    window.promptEditCategory = function(catId) {
-      const cat = state.categories.find(c => c.id === catId);
-      if (!cat) return;
-      const newName = prompt('ناوی نوێی بەش:', cat.name);
-      if (newName === null || !newName.trim()) return;
-      const newSort = prompt('ژمارەی ڕیزبەندی:', cat.sortOrder);
-      if (newSort === null) return;
-      saveCategoryAction(cat.id, newName.trim(), Number(newSort || 1));
+    window.saveDesignSettings = async function() {
+      const btn = document.getElementById('btnSaveDesign');
+      btn.disabled = true;
+      btn.textContent = 'خەزن دەکرێت...';
+      try {
+        const data = await apiPost({
+          action: 'saveSettings',
+          clientId: CLIENT_ID,
+          pin: state.adminPin,
+          settings: {
+            theme: state.settings.theme,
+            layout: state.settings.layout,
+            nameAr: document.getElementById('setRestAr').value.trim(),
+            nameEn: document.getElementById('setRestEn').value.trim()
+          }
+        });
+        if (!data.ok) { alert(data.message); }
+        else {
+          syncAdminState(data);
+          alert('دیزاین و شێواز بە سەرکەوتوویی خەزن کرا!');
+          renderAdminDashboard();
+        }
+      } catch (e) {
+        alert('کێشەیەک لە کاتی خەزنکردن ڕوویدا.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'خەزنکردنی دیزاین و شێواز'; }
+      }
     };
 
+    // کردارەکانی پێشنیارەکان
+    window.manualRefreshFeedback = async function() {
+      await verifyAndLoadAdmin(state.adminPin);
+    };
+    window.markReadAction = async function(fbId) {
+      const data = await apiPost({ action: 'markFeedbackRead', clientId: CLIENT_ID, pin: state.adminPin, feedbackId: fbId });
+      if (data.ok) { syncAdminState(data); renderAdminDashboard(); }
+    };
+    window.deleteFeedbackAction = async function(fbId) {
+      if (!confirm('ئەم پەیامە بسڕدرێتەوە؟')) return;
+      const data = await apiPost({ action: 'deleteFeedback', clientId: CLIENT_ID, pin: state.adminPin, feedbackId: fbId });
+      if (data.ok) { syncAdminState(data); renderAdminDashboard(); }
+    };
+
+    // کردارەکانی بەشەکان
+    window.openCatModal = function(catId = '') {
+      if (catId) {
+        const c = state.categories.find(x => x.id === catId);
+        if (!c) return;
+        document.getElementById('catModalTitle').textContent = 'دەستکاریکردنی بەش';
+        document.getElementById('fCatId').value = c.id;
+        document.getElementById('fCatName').value = c.name;
+        document.getElementById('fCatNameAr').value = c.nameAr || '';
+        document.getElementById('fCatNameEn').value = c.nameEn || '';
+        document.getElementById('fCatSort').value = c.sortOrder;
+      } else {
+        document.getElementById('catModalTitle').textContent = 'زیادکردنی بەشی نوێ';
+        document.getElementById('fCatId').value = '';
+        document.getElementById('fCatName').value = '';
+        document.getElementById('fCatNameAr').value = '';
+        document.getElementById('fCatNameEn').value = '';
+        document.getElementById('fCatSort').value = state.categories.length + 1;
+      }
+      document.getElementById('catModal').classList.add('open');
+    };
+    window.closeCatModal = function() {
+      document.getElementById('catModal').classList.remove('open');
+    };
+    window.submitCategoryModal = async function() {
+      const name = document.getElementById('fCatName').value.trim();
+      if (!name) { alert('تکایە ناوی بەش بە کوردی بنووسە.'); return; }
+      const btn = document.getElementById('btnSaveCatModal');
+      btn.disabled = true; btn.textContent = 'خەزن دەکرێت...';
+      try {
+        const data = await apiPost({
+          action: 'saveCategory',
+          clientId: CLIENT_ID,
+          pin: state.adminPin,
+          category: {
+            id: document.getElementById('fCatId').value,
+            name: name,
+            nameAr: document.getElementById('fCatNameAr').value.trim(),
+            nameEn: document.getElementById('fCatNameEn').value.trim(),
+            sortOrder: Number(document.getElementById('fCatSort').value || 1)
+          }
+        });
+        if (!data.ok) alert(data.message);
+        else { syncAdminState(data); closeCatModal(); renderAdminDashboard(); }
+      } finally {
+        btn.disabled = false; btn.textContent = 'خەزنکردن';
+      }
+    };
     window.removeCategory = async function(catId) {
       if (!confirm('دڵنیایت لە سڕینەوەی ئەم بەشە و خواردنەکانی ناوی؟')) return;
-      const data = await apiPost({
-        action: 'deleteCategory',
-        clientId: CLIENT_ID,
-        pin: state.adminPin,
-        categoryId: catId
-      });
-      if (!data.ok) { alert(data.message); return; }
-      state.categories = data.categories;
-      state.items = data.items;
-      renderAdminDashboard();
+      const data = await apiPost({ action: 'deleteCategory', clientId: CLIENT_ID, pin: state.adminPin, categoryId: catId });
+      if (data.ok) { syncAdminState(data); renderAdminDashboard(); }
     };
 
+    // کردارەکانی خواردنەکان
     window.openItemModal = function(itemId = '') {
       if (state.categories.length === 0) {
-        alert('تکایە سەرەتا لە تابی (بەشەکان) لانیکەم بەشێک دروست بکە!');
+        alert('تکایە سەرەتا لە تابی (بەشەکان) بەشێک دروست بکە.');
         switchAdminTab('categories');
         return;
       }
-
       const sel = document.getElementById('fItemCat');
       sel.innerHTML = state.categories.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
       document.getElementById('fItemFile').value = '';
@@ -830,6 +1570,10 @@
         document.getElementById('fItemName').value = it.name;
         document.getElementById('fItemPrice').value = it.price;
         document.getElementById('fItemDesc').value = it.description;
+        document.getElementById('fItemNameAr').value = it.nameAr || '';
+        document.getElementById('fItemDescAr').value = it.descAr || '';
+        document.getElementById('fItemNameEn').value = it.nameEn || '';
+        document.getElementById('fItemDescEn').value = it.descEn || '';
         document.getElementById('fItemImgUrl').value = it.imageUrl;
         document.getElementById('fItemAvail').checked = it.available;
       } else {
@@ -838,10 +1582,13 @@
         document.getElementById('fItemName').value = '';
         document.getElementById('fItemPrice').value = '';
         document.getElementById('fItemDesc').value = '';
+        document.getElementById('fItemNameAr').value = '';
+        document.getElementById('fItemDescAr').value = '';
+        document.getElementById('fItemNameEn').value = '';
+        document.getElementById('fItemDescEn').value = '';
         document.getElementById('fItemImgUrl').value = '';
         document.getElementById('fItemAvail').checked = true;
       }
-
       document.getElementById('itemModal').classList.add('open');
     };
 
@@ -852,14 +1599,10 @@
     window.submitItemForm = async function() {
       const name = document.getElementById('fItemName').value.trim();
       const price = document.getElementById('fItemPrice').value.trim();
-      if (!name || !price) {
-        alert('تکایە ناوی خواردن و نرخ بنووسە.');
-        return;
-      }
+      if (!name || !price) { alert('تکایە ناوی خواردن و نرخ بنووسە.'); return; }
 
       const btn = document.getElementById('btnSaveItem');
-      btn.disabled = true;
-      btn.textContent = 'خەزن دەکرێت...';
+      btn.disabled = true; btn.textContent = 'خەزن دەکرێت...';
 
       try {
         const data = await apiPost({
@@ -873,49 +1616,32 @@
             name: name,
             price: price,
             description: document.getElementById('fItemDesc').value.trim(),
+            nameAr: document.getElementById('fItemNameAr').value.trim(),
+            descAr: document.getElementById('fItemDescAr').value.trim(),
+            nameEn: document.getElementById('fItemNameEn').value.trim(),
+            descEn: document.getElementById('fItemDescEn').value.trim(),
             imageUrl: document.getElementById('fItemImgUrl').value.trim(),
             available: document.getElementById('fItemAvail').checked
           }
         });
-
-        if (!data.ok) {
-          alert(data.message);
-        } else {
-          state.categories = data.categories;
-          state.items = data.items;
-          closeItemModal();
-          renderAdminDashboard();
-        }
+        if (!data.ok) alert(data.message);
+        else { syncAdminState(data); closeItemModal(); renderAdminDashboard(); }
       } catch (err) {
         alert('هەڵە لە کاتی خەزنکردندا ڕوویدا.');
       } finally {
-        btn.disabled = false;
-        btn.textContent = 'خەزنکردن';
+        btn.disabled = false; btn.textContent = 'خەزنکردن';
       }
     };
 
     window.removeItem = async function(itemId) {
       if (!confirm('ئەم خواردنە بسڕدرێتەوە؟')) return;
-      const data = await apiPost({
-        action: 'deleteItem',
-        clientId: CLIENT_ID,
-        pin: state.adminPin,
-        itemId: itemId
-      });
-      if (!data.ok) { alert(data.message); return; }
-      state.categories = data.categories;
-      state.items = data.items;
-      renderAdminDashboard();
+      const data = await apiPost({ action: 'deleteItem', clientId: CLIENT_ID, pin: state.adminPin, itemId: itemId });
+      if (data.ok) { syncAdminState(data); renderAdminDashboard(); }
     };
 
-    // دەستپێکردن بەپێی جۆری لینک
-    if (MODE === 'qr') {
-      renderQrGenerator();
-    } else if (MODE === 'admin') {
-      initAdminMode();
-    } else {
-      initCustomerMenu();
-    }
+    if (MODE === 'qr') renderQrGenerator();
+    else if (MODE === 'admin') initAdminMode();
+    else initCustomerMenu();
   </script>
 </body>
 </html>
